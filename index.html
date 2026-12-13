@@ -638,6 +638,11 @@
       text-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
     }
 
+    .feedback-box.warn {
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px rgba(242, 213, 139, 0.38);
+    }
+
     /* Footer */
     .hud-footer {
       display: flex;
@@ -704,7 +709,10 @@
       border-radius: 50%;
       border: 3px solid var(--gold);
       box-shadow: 0 0 40px rgba(242, 213, 139, 0.45), inset 0 0 30px rgba(242, 213, 139, 0.2);
-      animation: vault-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .unlock-overlay.active .vault-ring-mid {
+      animation: vault-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .vault-ring-inner {
@@ -755,6 +763,9 @@
       padding: 6px 20px;
       margin-bottom: 18px;
       background: rgba(201, 162, 75, 0.12);
+    }
+
+    .unlock-overlay.active .unlock-stamp {
       animation: stamp-slam 0.6s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -767,6 +778,9 @@
       text-align: center;
       text-shadow: 0 0 42px rgba(242, 213, 139, 0.65), 0 4px 18px rgba(0, 0, 0, 0.9);
       margin-bottom: 14px;
+    }
+
+    .unlock-overlay.active .unlock-headline {
       animation: fade-up 0.7s 0.35s ease both;
     }
 
@@ -777,6 +791,9 @@
       text-align: center;
       max-width: 620px;
       line-height: 1.7;
+    }
+
+    .unlock-overlay.active .unlock-sub {
       animation: fade-up 0.7s 0.55s ease both;
     }
 
@@ -823,7 +840,21 @@
       margin: 0 auto 20px;
       color: var(--crimson-bright);
       filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.75));
-      animation: seal-urgent 1.2s infinite ease-in-out;
+    }
+
+    .lockdown-overlay.active .lockdown-icon {
+      animation: lockdown-pulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes lockdown-pulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.65));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 28px rgba(239, 68, 68, 1));
+        transform: scale(1.06);
+      }
     }
 
     .lockdown-code {
@@ -1109,6 +1140,23 @@
       background: rgba(185, 28, 28, 0.38);
     }
 
+    .btn-sm.muted {
+      color: var(--ivory-muted);
+      border-color: rgba(158, 148, 132, 0.32);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .admin-device-controls {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(201, 162, 75, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .pin-error {
       color: var(--crimson-bright);
       font-size: 12px;
@@ -1181,11 +1229,79 @@
       font-weight: 900;
       letter-spacing: 0.14em;
       text-align: center;
-      animation: seal-urgent 1.2s infinite ease-in-out;
+      animation: banner-urgent 1.2s infinite ease-in-out;
+    }
+
+    @keyframes banner-urgent {
+      0%, 100% {
+        background: rgba(185, 28, 28, 0.18);
+        border-color: rgba(239, 68, 68, 0.65);
+        box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+      }
+      50% {
+        background: rgba(185, 28, 28, 0.34);
+        border-color: rgba(248, 113, 113, 0.95);
+        box-shadow: 0 0 24px rgba(239, 68, 68, 0.55);
+      }
     }
 
     .last-chance-banner.visible {
       display: flex;
+    }
+
+    /* ============================================================
+       TRIED WRONG-GUESS CHIPS
+    ============================================================ */
+    .tried-history {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: rgba(185, 28, 28, 0.1);
+      border: 1px dashed rgba(239, 68, 68, 0.38);
+      border-radius: 3px;
+    }
+
+    .tried-history.visible {
+      display: flex;
+    }
+
+    .tried-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ivory-muted);
+      white-space: nowrap;
+    }
+
+    .tried-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tried-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      word-break: break-all;
+    }
+
+    .tried-chip-x {
+      color: var(--crimson-bright);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
     }
 
     /* ============================================================
@@ -1372,10 +1488,6 @@
 
       <div class="hud-controls">
         <span class="hud-clock" id="hudClock">00:00:00</span>
-        <button type="button" class="hud-btn" id="audioToggleBtn">
-          <span id="audioToggleLabel">音效 開</span>
-        </button>
-        <button type="button" class="hud-btn" id="fullscreenBtn">全螢幕</button>
       </div>
     </header>
 
@@ -1406,6 +1518,10 @@
           </div>
         </div>
         <div class="last-chance-banner" id="lastChanceBanner">最後 1 次機會！請仔細檢查，答錯檔案就會鎖定！</div>
+        <div class="tried-history" id="triedHistory" aria-live="polite">
+          <span class="tried-label">已試過的錯字</span>
+          <div class="tried-chips" id="triedChips"></div>
+        </div>
 
         <!-- Free-Text Input Form (No character length hints) -->
         <form class="cipher-form" id="cipherForm" autocomplete="off">
@@ -1561,6 +1677,15 @@
             <span>一、選擇本台電腦對應的關卡終端（亦支援網址參數 ?pc=1 ～ ?pc=4）</span>
           </div>
           <div class="station-selector-grid" id="stationSelectorGrid"></div>
+          <div class="admin-device-controls">
+            <span class="field-label" style="margin-bottom: 0;">本台裝置控制（已從主畫面隱藏防止誤觸）</span>
+            <div class="btn-row">
+              <button type="button" class="btn-sm" id="audioToggleBtn">
+                <span id="audioToggleLabel">音效：開</span>
+              </button>
+              <button type="button" class="btn-sm" id="fullscreenBtn">進入全螢幕</button>
+            </div>
+          </div>
         </div>
 
         <!-- 2. Edit 4 Stations Answers & Titles -->
@@ -1665,28 +1790,32 @@
             subtitle: '',
             answer: '血脈相承',
             attemptsUsed: 0,
-            status: 'active' // 'active' | 'unlocked' | 'locked'
+            status: 'active', // 'active' | 'unlocked' | 'locked'
+            wrongGuesses: []
           },
           2: {
             title: '機密檔案 02',
             subtitle: '',
             answer: '百年家訓',
             attemptsUsed: 0,
-            status: 'active'
+            status: 'active',
+            wrongGuesses: []
           },
           3: {
             title: '機密檔案 03',
             subtitle: '',
             answer: '黃金印信',
             attemptsUsed: 0,
-            status: 'active'
+            status: 'active',
+            wrongGuesses: []
           },
           4: {
             title: '機密檔案 04',
             subtitle: '',
             answer: '真相大白',
             attemptsUsed: 0,
-            status: 'active'
+            status: 'active',
+            wrongGuesses: []
           }
         }
       };
@@ -1698,6 +1827,35 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      function normalizeCipherText(str) {
+        return String(str || '')
+          .replace(/[\s\u3000]+/g, '')
+          .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) =>
+            String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+          )
+          .toLowerCase();
+      }
+
+      function sanitizeWrongGuesses(rawGuesses) {
+        const list = Array.isArray(rawGuesses)
+          ? rawGuesses
+          : rawGuesses && typeof rawGuesses === 'object'
+            ? Object.values(rawGuesses)
+            : [];
+        const seen = new Set();
+        const result = [];
+        for (const item of list) {
+          if (typeof item !== 'string') continue;
+          const trimmed = item.trim();
+          const norm = normalizeCipherText(trimmed);
+          if (!trimmed || !norm || seen.has(norm)) continue;
+          seen.add(norm);
+          result.push(trimmed);
+          if (result.length >= MAX_ATTEMPTS) break;
+        }
+        return result;
+      }
+
       function sanitizeStation(raw, fallback) {
         const attempts = Number(raw && raw.attemptsUsed);
         const validAttempts = Number.isFinite(attempts)
@@ -1706,22 +1864,15 @@
         const status = raw && ['active', 'unlocked', 'locked'].includes(raw.status)
           ? raw.status
           : fallback.status;
+        const wrongGuesses = validAttempts === 0 ? [] : sanitizeWrongGuesses(raw?.wrongGuesses);
         return {
           title: typeof raw?.title === 'string' && raw.title.trim() ? raw.title : fallback.title,
           subtitle: typeof raw?.subtitle === 'string' ? raw.subtitle : fallback.subtitle,
           answer: typeof raw?.answer === 'string' && raw.answer.trim() ? raw.answer : fallback.answer,
           attemptsUsed: validAttempts,
-          status
+          status,
+          wrongGuesses
         };
-      }
-
-      function normalizeCipherText(str) {
-        return String(str || '')
-          .replace(/[\s\u3000]+/g, '')
-          .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) =>
-            String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
-          )
-          .toLowerCase();
       }
 
       function loadState() {
@@ -1771,6 +1922,9 @@
       let previewMode = null; // null | 'unlocked' | 'locked'
       let pendingSubmission = '';
       let confirmOpenedAt = 0;
+      let feedbackMeta = null; // null | { kind: 'attempt' | 'validation', stationId: number, attemptsUsed: number }
+      let scanIntervalId = null;
+      let verifyTimeoutIds = [];
 
       /* ============================================================
          FIREBASE REALTIME DATABASE SYNC
@@ -1779,6 +1933,7 @@
         ready: false,
         status: 'connecting', // 'connecting' | 'connected' | 'error'
         message: 'Firebase 雲端連線中...',
+        permissionError: null,
         db: null,
         api: null
       };
@@ -1796,6 +1951,11 @@
 
       function applyCloudPayload(cloudData) {
         if (!cloudData || typeof cloudData !== 'object') return;
+        const activeId = state.activeStation;
+        const prevActive = state.stations[activeId];
+        const prevAttempts = prevActive.attemptsUsed;
+        const prevStatus = prevActive.status;
+
         if (typeof cloudData.pin === 'string' && cloudData.pin.length >= 4) {
           state.pin = cloudData.pin;
         }
@@ -1807,6 +1967,28 @@
           });
         }
         saveState();
+
+        const nextActive = state.stations[activeId];
+        const wasReset =
+          nextActive.attemptsUsed < prevAttempts ||
+          (prevStatus !== 'active' && nextActive.status === 'active');
+        const statusChanged = nextActive.status !== prevStatus;
+
+        if (wasReset) {
+          cancelVerification();
+          clearFeedback();
+          els.cipherInput.value = '';
+          previewMode = null;
+          if (els.confirmSubmitModal.classList.contains('open')) {
+            closeConfirmModal(false);
+          }
+        } else if (statusChanged) {
+          clearFeedback();
+          if (els.confirmSubmitModal.classList.contains('open')) {
+            closeConfirmModal(false);
+          }
+        }
+
         if (!isVerifying) {
           renderApp();
         }
@@ -1819,10 +2001,12 @@
         if (!cloud.ready || !cloud.db || !cloud.api) return false;
         try {
           await cloud.api.update(cloud.api.ref(cloud.db, path), data);
+          cloud.permissionError = null;
           return true;
         } catch (err) {
+          cloud.permissionError = err?.code || 'PERMISSION_DENIED';
           cloud.status = 'error';
-          cloud.message = `雲端寫入失敗（${err?.code || 'PERMISSION_DENIED'}）`;
+          cloud.message = `雲端寫入失敗（${cloud.permissionError}）`;
           updateSyncBadgeUI();
           return false;
         }
@@ -1832,10 +2016,12 @@
         if (!cloud.ready || !cloud.db || !cloud.api) return false;
         try {
           await cloud.api.set(cloud.api.ref(cloud.db, path), value);
+          cloud.permissionError = null;
           return true;
         } catch (err) {
+          cloud.permissionError = err?.code || 'PERMISSION_DENIED';
           cloud.status = 'error';
-          cloud.message = `雲端寫入失敗（${err?.code || 'PERMISSION_DENIED'}）`;
+          cloud.message = `雲端寫入失敗（${cloud.permissionError}）`;
           updateSyncBadgeUI();
           return false;
         }
@@ -1882,7 +2068,10 @@
           cloud.ready = true;
 
           dbMod.onValue(dbMod.ref(db, '.info/connected'), (snap) => {
-            if (snap.val() === true) {
+            if (cloud.permissionError) {
+              cloud.status = 'error';
+              cloud.message = `雲端權限或連線異常（${cloud.permissionError}）`;
+            } else if (snap.val() === true) {
               cloud.status = 'connected';
               cloud.message = 'Firebase 雲端即時同步中（4 台連線）';
             } else if (cloud.status !== 'error') {
@@ -1897,6 +2086,7 @@
             archiveRef,
             (snapshot) => {
               const val = snapshot.val();
+              cloud.permissionError = null;
               cloud.status = 'connected';
               cloud.message = 'Firebase 雲端即時同步中（4 台連線）';
               updateSyncBadgeUI();
@@ -1916,8 +2106,9 @@
               applyCloudPayload(val);
             },
             (err) => {
+              cloud.permissionError = err?.code || 'PERMISSION_DENIED';
               cloud.status = 'error';
-              cloud.message = `雲端權限或連線異常（${err?.code || '離線本機模式'}）`;
+              cloud.message = `雲端權限或連線異常（${cloud.permissionError}）`;
               updateSyncBadgeUI();
             }
           );
@@ -1932,6 +2123,7 @@
          SYNTHESIZED CINEMATIC SOUND ENGINE (WEB AUDIO API)
       ============================================================ */
       let audioCtx = null;
+      let lastKeyClickAt = 0;
 
       function ensureAudio() {
         if (!state.audioEnabled) return null;
@@ -1947,6 +2139,10 @@
       }
 
       function playKeyClick() {
+        const nowMs = performance.now();
+        if (nowMs - lastKeyClickAt < 45) return;
+        lastKeyClickAt = nowMs;
+
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
@@ -1961,6 +2157,25 @@
         gain.connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 0.04);
+      }
+
+      function playDuplicateNotice() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [520, 440].forEach((freq, idx) => {
+          const t = now + idx * 0.09;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.085);
+        });
       }
 
       function playScanPulse(stepIndex, totalSteps) {
@@ -2125,6 +2340,8 @@
         ],
         attemptsCountText: document.getElementById('attemptsCountText'),
         lastChanceBanner: document.getElementById('lastChanceBanner'),
+        triedHistory: document.getElementById('triedHistory'),
+        triedChips: document.getElementById('triedChips'),
         cipherForm: document.getElementById('cipherForm'),
         cipherInput: document.getElementById('cipherInput'),
         submitBtn: document.getElementById('submitBtn'),
@@ -2196,6 +2413,43 @@
         }, 2600);
       }
 
+      function isAlreadyTriedWrong(st, input) {
+        const norm = normalizeCipherText(input);
+        if (!norm) return false;
+        const list = Array.isArray(st?.wrongGuesses) ? st.wrongGuesses : [];
+        return list.some((item) => normalizeCipherText(item) === norm);
+      }
+
+      function setFeedback(msg, kind = 'validation', tone = 'error') {
+        els.feedbackBox.textContent = msg;
+        els.feedbackBox.className = `feedback-box ${tone}`;
+        feedbackMeta = {
+          kind,
+          stationId: state.activeStation,
+          attemptsUsed: getCurrentStation().attemptsUsed
+        };
+      }
+
+      function clearFeedback() {
+        els.feedbackBox.textContent = '';
+        els.feedbackBox.className = 'feedback-box';
+        feedbackMeta = null;
+      }
+
+      function cancelVerification() {
+        if (scanIntervalId !== null) {
+          clearInterval(scanIntervalId);
+          scanIntervalId = null;
+        }
+        verifyTimeoutIds.forEach((tid) => clearTimeout(tid));
+        verifyTimeoutIds = [];
+        if (isVerifying) {
+          isVerifying = false;
+          els.dossierFrame.classList.remove('scanning');
+          els.verifyProgress.classList.remove('active');
+        }
+      }
+
       /* ============================================================
          RENDER MAIN VIEW
       ============================================================ */
@@ -2211,6 +2465,17 @@
         const effectiveStatus = previewMode || st.status;
         const isLastChance = effectiveStatus === 'active' && remaining === 1;
 
+        if (feedbackMeta) {
+          const wrongStation = feedbackMeta.stationId !== id;
+          const notActive = effectiveStatus !== 'active';
+          const staleAttempt = feedbackMeta.kind === 'attempt' && feedbackMeta.attemptsUsed !== st.attemptsUsed;
+          if (wrongStation || notActive || staleAttempt) {
+            clearFeedback();
+          }
+        } else if (els.feedbackBox.textContent && (effectiveStatus !== 'active' || st.attemptsUsed === 0)) {
+          clearFeedback();
+        }
+
         els.hudFileCode.textContent = `TOP SECRET // ${codeStr}`;
         els.stationEyebrow.textContent = `FILE ${codeStr}`;
         els.dossierTitle.textContent = st.title || `機密檔案 ${codeStr}`;
@@ -2222,9 +2487,10 @@
           els.dossierSubtitle.classList.add('empty');
         }
 
-        // Audio button state
-        els.audioToggleLabel.textContent = state.audioEnabled ? '音效 開' : '音效 關';
+        // Audio & fullscreen button states inside Admin
+        els.audioToggleLabel.textContent = state.audioEnabled ? '音效：開' : '音效：關';
         els.audioToggleBtn.classList.toggle('muted', !state.audioEnabled);
+        els.fullscreenBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '進入全螢幕';
 
         // Wax seals & last-chance danger state
         els.seals.forEach((sealEl, idx) => {
@@ -2236,6 +2502,27 @@
         els.attemptsCountText.classList.toggle('critical', remaining <= 1);
         els.dossierFrame.classList.toggle('last-chance', isLastChance);
         els.lastChanceBanner.classList.toggle('visible', isLastChance);
+
+        // Tried wrong guesses chips (built safely with textContent)
+        const triedList = Array.isArray(st.wrongGuesses) ? st.wrongGuesses : [];
+        els.triedChips.innerHTML = '';
+        if (effectiveStatus === 'active' && triedList.length > 0) {
+          triedList.forEach((guess) => {
+            const chip = document.createElement('span');
+            chip.className = 'tried-chip';
+            const mark = document.createElement('span');
+            mark.className = 'tried-chip-x';
+            mark.textContent = '✕';
+            const label = document.createElement('span');
+            label.textContent = guess;
+            chip.appendChild(mark);
+            chip.appendChild(label);
+            els.triedChips.appendChild(chip);
+          });
+          els.triedHistory.classList.add('visible');
+        } else {
+          els.triedHistory.classList.remove('visible');
+        }
 
         // Status dot & footer
         els.statusDot.classList.remove('danger', 'success');
@@ -2298,8 +2585,7 @@
           playKeyClick();
         }
         if (els.feedbackBox.textContent) {
-          els.feedbackBox.textContent = '';
-          els.feedbackBox.className = 'feedback-box';
+          clearFeedback();
         }
       });
 
@@ -2308,6 +2594,7 @@
         const remaining = Math.max(0, MAX_ATTEMPTS - st.attemptsUsed);
         pendingSubmission = rawVal;
         confirmOpenedAt = Date.now();
+        els.cipherInput.blur();
 
         els.confirmCipherPreview.textContent = rawVal;
         if (remaining === 1) {
@@ -2321,7 +2608,7 @@
         els.confirmSubmitModal.classList.add('open');
         setTimeout(() => {
           if (els.confirmSubmitModal.classList.contains('open')) {
-            els.confirmSubmitBtn.focus();
+            els.cancelConfirmBtn.focus();
           }
         }, 80);
       }
@@ -2336,9 +2623,14 @@
 
       els.closeConfirmModalBtn.addEventListener('click', () => closeConfirmModal(true));
       els.cancelConfirmBtn.addEventListener('click', () => closeConfirmModal(true));
+      els.confirmSubmitModal.addEventListener('click', (e) => {
+        if (e.target === els.confirmSubmitModal) {
+          closeConfirmModal(true);
+        }
+      });
 
       els.confirmSubmitBtn.addEventListener('click', () => {
-        if (Date.now() - confirmOpenedAt < 220) return;
+        if (Date.now() - confirmOpenedAt < 400) return;
         const val = pendingSubmission;
         closeConfirmModal(false);
         if (val) runVerification(val);
@@ -2351,10 +2643,17 @@
         if (isComposing || Date.now() - lastCompositionEndAt < 350) return;
 
         const rawVal = els.cipherInput.value.trim();
-        if (!rawVal) {
-          els.feedbackBox.textContent = '請先輸入密碼！';
-          els.feedbackBox.className = 'feedback-box error';
+        if (!rawVal || !normalizeCipherText(rawVal)) {
+          setFeedback('請先輸入密碼！', 'validation');
           els.cipherInput.focus();
+          return;
+        }
+
+        if (isAlreadyTriedWrong(st, rawVal)) {
+          playDuplicateNotice();
+          setFeedback(`「${rawVal}」已經試過囉！請換一個密碼（不扣機會）`, 'validation', 'warn');
+          els.cipherInput.focus();
+          els.cipherInput.select();
           return;
         }
 
@@ -2365,11 +2664,12 @@
          DRAMATIC VERIFICATION SEQUENCE (WITH 99% HEARTBEAT FREEZE)
       ============================================================ */
       function runVerification(userInput) {
+        cancelVerification();
+        const targetStationId = state.activeStation;
         isVerifying = true;
         els.cipherInput.disabled = true;
         els.submitBtn.disabled = true;
-        els.feedbackBox.textContent = '';
-        els.feedbackBox.className = 'feedback-box';
+        clearFeedback();
         els.dossierFrame.classList.add('scanning');
         els.verifyProgress.classList.add('active');
         els.progressFill.style.width = '0%';
@@ -2378,7 +2678,7 @@
 
         let step = 0;
         const totalSteps = 16;
-        const scanInterval = setInterval(() => {
+        scanIntervalId = setInterval(() => {
           step++;
           const pct = Math.min(98, Math.round((step / totalSteps) * 98));
           els.progressFill.style.width = pct + '%';
@@ -2389,24 +2689,27 @@
           playScanPulse(step, totalSteps);
 
           if (step >= totalSteps) {
-            clearInterval(scanInterval);
+            clearInterval(scanIntervalId);
+            scanIntervalId = null;
             // Dramatic 99% freeze + twin heartbeat thump
             els.progressFill.style.width = '99%';
             els.verifyPercent.textContent = '99%';
             els.verifyStatusText.textContent = '驗證鎖定中...';
             playHeartbeatThump(1);
-            setTimeout(() => playHeartbeatThump(1.12), 290);
-            setTimeout(() => {
-              els.progressFill.style.width = '100%';
-              els.verifyPercent.textContent = '100%';
-              finalizeVerification(userInput);
-            }, 620);
+            verifyTimeoutIds.push(
+              setTimeout(() => playHeartbeatThump(1.12), 290),
+              setTimeout(() => {
+                els.progressFill.style.width = '100%';
+                els.verifyPercent.textContent = '100%';
+                finalizeVerification(userInput, targetStationId);
+              }, 620)
+            );
           }
         }, 78);
       }
 
-      function finalizeVerification(userInput) {
-        const stationId = state.activeStation;
+      function finalizeVerification(userInput, stationId = state.activeStation) {
+        verifyTimeoutIds = [];
         const st = state.stations[stationId];
         const normalizedInput = normalizeCipherText(userInput);
         const normalizedExpected = normalizeCipherText(st.answer);
@@ -2425,6 +2728,28 @@
           playUnlockFanfare();
           renderApp();
         } else {
+          if (isAlreadyTriedWrong(st, userInput)) {
+            playDuplicateNotice();
+            renderApp();
+            if (stationId === state.activeStation) {
+              const trimmed = userInput.trim();
+              setFeedback(`「${trimmed}」已經試過囉！請換一個密碼（不扣機會）`, 'validation', 'warn');
+              setTimeout(() => {
+                if (!els.cipherInput.disabled) {
+                  els.cipherInput.focus();
+                  els.cipherInput.select();
+                }
+              }, 80);
+            }
+            return;
+          }
+
+          if (!Array.isArray(st.wrongGuesses)) st.wrongGuesses = [];
+          const guessText = userInput.trim();
+          if (guessText && !isAlreadyTriedWrong(st, guessText) && st.wrongGuesses.length < MAX_ATTEMPTS) {
+            st.wrongGuesses.push(guessText);
+          }
+
           st.attemptsUsed = Math.min(MAX_ATTEMPTS, st.attemptsUsed + 1);
           els.cipherInput.value = '';
 
@@ -2433,7 +2758,8 @@
             saveState();
             cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
               attemptsUsed: st.attemptsUsed,
-              status: 'locked'
+              status: 'locked',
+              wrongGuesses: st.wrongGuesses
             });
             playLockdownAlarm();
             renderApp();
@@ -2441,14 +2767,19 @@
             saveState();
             cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
               attemptsUsed: st.attemptsUsed,
-              status: 'active'
+              status: 'active',
+              wrongGuesses: st.wrongGuesses
             });
             playErrorSound();
-            triggerErrorVisuals(MAX_ATTEMPTS - st.attemptsUsed);
+            if (stationId === state.activeStation) {
+              triggerErrorVisuals(MAX_ATTEMPTS - st.attemptsUsed);
+            }
             renderApp();
-            setTimeout(() => {
-              if (!els.cipherInput.disabled) els.cipherInput.focus();
-            }, 80);
+            if (stationId === state.activeStation) {
+              setTimeout(() => {
+                if (!els.cipherInput.disabled) els.cipherInput.focus();
+              }, 80);
+            }
           }
         }
       }
@@ -2464,12 +2795,12 @@
           els.dossierFrame.classList.remove('shake');
         }, 520);
 
-        if (remaining === 1) {
-          els.feedbackBox.textContent = '答錯了！只剩最後 1 次機會！';
-        } else {
-          els.feedbackBox.textContent = `答錯了！還有 ${remaining} 次機會`;
-        }
-        els.feedbackBox.className = 'feedback-box error';
+        setFeedback(
+          remaining === 1
+            ? '答錯了！只剩最後 1 次機會！'
+            : `答錯了！還有 ${remaining} 次機會`,
+          'attempt'
+        );
       }
 
       /* ============================================================
@@ -2581,9 +2912,20 @@
             <span class="station-pick-status">${statusBadgeText(st)}</span>
           `;
           btn.addEventListener('click', () => {
+            cancelVerification();
             state.activeStation = id;
             adminEditingStation = id;
+            clearFeedback();
+            els.cipherInput.value = '';
+            if (els.confirmSubmitModal.classList.contains('open')) {
+              closeConfirmModal(false);
+            }
             saveState();
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.set('pc', String(id));
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
             renderApp();
             renderAdminStatusViews();
             populateAdminEditForm();
@@ -2645,15 +2987,26 @@
         target.title = title || `機密檔案 ${String(adminEditingStation).padStart(2, '0')}`;
         target.subtitle = subtitle;
         target.answer = answer;
+
+        const answerNorm = normalizeCipherText(answer);
+        const prevGuesses = Array.isArray(target.wrongGuesses) ? target.wrongGuesses : [];
+        const filteredGuesses = prevGuesses.filter((g) => normalizeCipherText(g) !== answerNorm);
+        const guessesChanged = filteredGuesses.length !== prevGuesses.length;
+        target.wrongGuesses = filteredGuesses;
+
         saveState();
         renderApp();
         renderAdminStatusViews();
 
-        const synced = await cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${adminEditingStation}`, {
+        const updatePayload = {
           title: target.title,
           subtitle: target.subtitle,
           answer: target.answer
-        });
+        };
+        if (guessesChanged) {
+          updatePayload.wrongGuesses = filteredGuesses.length ? filteredGuesses : null;
+        }
+        const synced = await cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${adminEditingStation}`, updatePayload);
         showToast(
           synced
             ? `已儲存「電腦 ${adminEditingStation}」並即時同步至所有電腦`
@@ -2665,17 +3018,23 @@
         const st = state.stations[stationId];
         st.attemptsUsed = 0;
         st.status = 'active';
+        st.wrongGuesses = [];
         saveState();
         if (stationId === state.activeStation) {
+          cancelVerification();
+          clearFeedback();
           els.cipherInput.value = '';
-          els.feedbackBox.textContent = '';
           previewMode = null;
+          if (els.confirmSubmitModal.classList.contains('open')) {
+            closeConfirmModal(false);
+          }
         }
         renderApp();
         renderAdminStatusViews();
         const synced = await cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
           attemptsUsed: 0,
-          status: 'active'
+          status: 'active',
+          wrongGuesses: null
         });
         showToast(
           synced
@@ -2697,13 +3056,19 @@
         [1, 2, 3, 4].forEach((id) => {
           state.stations[id].attemptsUsed = 0;
           state.stations[id].status = 'active';
+          state.stations[id].wrongGuesses = [];
           patch[`stations/${id}/attemptsUsed`] = 0;
           patch[`stations/${id}/status`] = 'active';
+          patch[`stations/${id}/wrongGuesses`] = null;
         });
+        cancelVerification();
+        clearFeedback();
         previewMode = null;
+        if (els.confirmSubmitModal.classList.contains('open')) {
+          closeConfirmModal(false);
+        }
         saveState();
         els.cipherInput.value = '';
-        els.feedbackBox.textContent = '';
         renderApp();
         renderAdminStatusViews();
         const synced = await cloudUpdate(FIREBASE_ARCHIVE_PATH, patch);
@@ -2783,6 +3148,16 @@
               patch[`stations/${id}/title`] = state.stations[id].title;
               patch[`stations/${id}/subtitle`] = state.stations[id].subtitle;
               patch[`stations/${id}/answer`] = state.stations[id].answer;
+
+              const answerNorm = normalizeCipherText(state.stations[id].answer);
+              const prevGuesses = Array.isArray(state.stations[id].wrongGuesses)
+                ? state.stations[id].wrongGuesses
+                : [];
+              const filteredGuesses = prevGuesses.filter((g) => normalizeCipherText(g) !== answerNorm);
+              if (filteredGuesses.length !== prevGuesses.length) {
+                state.stations[id].wrongGuesses = filteredGuesses;
+                patch[`stations/${id}/wrongGuesses`] = filteredGuesses.length ? filteredGuesses : null;
+              }
             }
           });
           if (typeof parsed.pin === 'string' && parsed.pin.length >= 4) {
@@ -2836,7 +3211,7 @@
       });
 
       document.addEventListener('fullscreenchange', () => {
-        els.fullscreenBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+        els.fullscreenBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '進入全螢幕';
       });
 
       function updateClock() {
