@@ -1148,6 +1148,198 @@
       width: 100%;
       height: 100%;
     }
+
+    /* ============================================================
+       LAST CHANCE DANGER STATE
+    ============================================================ */
+    .dossier-frame.last-chance {
+      border-color: rgba(239, 68, 68, 0.78);
+      animation: last-chance-frame 1.6s infinite ease-in-out;
+    }
+
+    @keyframes last-chance-frame {
+      0%, 100% {
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 28px rgba(220, 38, 38, 0.28);
+      }
+      50% {
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 54px rgba(239, 68, 68, 0.58);
+      }
+    }
+
+    .last-chance-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      margin-bottom: 20px;
+      background: rgba(185, 28, 28, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.75);
+      border-radius: 3px;
+      color: #fecaca;
+      font-size: clamp(14px, 1.8vw, 16px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-align: center;
+      animation: seal-urgent 1.2s infinite ease-in-out;
+    }
+
+    .last-chance-banner.visible {
+      display: flex;
+    }
+
+    /* ============================================================
+       SUBMIT CONFIRMATION MODAL
+    ============================================================ */
+    .confirm-cipher-preview {
+      padding: 16px 18px;
+      background: rgba(6, 5, 4, 0.9);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      text-align: center;
+      font-size: clamp(24px, 3.6vw, 32px);
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: #fffaf0;
+      word-break: break-all;
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.7), 0 0 20px rgba(201, 162, 75, 0.16);
+    }
+
+    .confirm-note {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ivory-muted);
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+
+    .confirm-note.urgent {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .confirm-btn {
+      padding: 13px 16px;
+      border-radius: 3px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .confirm-btn.cancel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(158, 148, 132, 0.4);
+      color: var(--ivory);
+    }
+
+    .confirm-btn.cancel:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .confirm-btn.proceed {
+      background: linear-gradient(180deg, #d7b25c 0%, #a88031 100%);
+      border: 1px solid #f5dfa4;
+      color: #141009;
+      box-shadow: 0 6px 20px rgba(201, 162, 75, 0.28);
+    }
+
+    .confirm-btn.proceed:hover {
+      background: linear-gradient(180deg, #e7c674 0%, #bc913a 100%);
+    }
+
+    /* ============================================================
+       NON-DESTRUCTIVE PREVIEW BAR & FIREBASE SYNC BADGE
+    ============================================================ */
+    .preview-exit-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 65;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      background: rgba(12, 10, 8, 0.94);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .preview-exit-bar.active {
+      display: flex;
+    }
+
+    .preview-badge {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .preview-exit-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #f5dfa4;
+      background: linear-gradient(180deg, #d7b25c 0%, #a88031 100%);
+      color: #141009;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sync-status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 162, 75, 0.24);
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #facc15;
+      box-shadow: 0 0 8px #facc15;
+    }
+
+    .sync-pill.connected .sync-dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .sync-pill.error .sync-dot {
+      background: var(--crimson-bright);
+      box-shadow: 0 0 8px var(--crimson-bright);
+    }
   </style>
 </head>
 <body>
@@ -1213,6 +1405,7 @@
             <span class="attempts-count-text" id="attemptsCountText">3 / 3</span>
           </div>
         </div>
+        <div class="last-chance-banner" id="lastChanceBanner">最後 1 次機會！請仔細檢查，答錯檔案就會鎖定！</div>
 
         <!-- Free-Text Input Form (No character length hints) -->
         <form class="cipher-form" id="cipherForm" autocomplete="off">
@@ -1293,6 +1486,33 @@
     </div>
   </div>
 
+  <!-- Non-destructive preview bar -->
+  <div class="preview-exit-bar" id="previewExitBar">
+    <span class="preview-badge">彩排預覽模式（未改動正式進度）</span>
+    <button type="button" class="preview-exit-btn" id="exitPreviewBtn">結束預覽</button>
+  </div>
+
+  <!-- ============================================================
+       SUBMIT CONFIRMATION MODAL
+  ============================================================ -->
+  <div class="modal-backdrop" id="confirmSubmitModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">確認送出密碼</div>
+        <button type="button" class="modal-close" id="closeConfirmModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-note" id="confirmPromptTitle">確定要送出這組密碼嗎？</div>
+        <div class="confirm-cipher-preview" id="confirmCipherPreview"></div>
+        <div class="confirm-note" id="confirmRemainingNote">送出後將會進行比對，請確認沒有打錯字！</div>
+        <div class="confirm-actions">
+          <button type="button" class="confirm-btn cancel" id="cancelConfirmBtn">回去修改</button>
+          <button type="button" class="confirm-btn proceed" id="confirmSubmitBtn">確定送出！</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ============================================================
        STAFF PIN MODAL
   ============================================================ -->
@@ -1327,6 +1547,14 @@
       </div>
 
       <div class="modal-body">
+        <div class="sync-status-banner">
+          <span class="sync-pill" id="firebaseSyncPill">
+            <span class="sync-dot"></span>
+            <span id="firebaseSyncText">Firebase 雲端連線中...</span>
+          </span>
+          <button type="button" class="btn-sm" id="pushAllCloudBtn">將本機設定同步覆蓋至雲端</button>
+        </div>
+
         <!-- 1. Active Station Switcher -->
         <div class="admin-section">
           <div class="admin-section-title">
@@ -1351,14 +1579,14 @@
               <textarea id="editSubtitle" class="admin-textarea" rows="2"></textarea>
             </div>
             <div>
-              <label class="field-label" for="editAnswer">正確通關答案（須一字不漏完全一致）</label>
+              <label class="field-label" for="editAnswer">正確通關答案（自動忽略空白與全半形英數、英文不分大小寫；標點嚴格比對）</label>
               <div class="input-with-toggle">
                 <input type="password" id="editAnswer" class="admin-input" autocomplete="off" />
                 <button type="button" class="btn-sm" id="toggleAnswerVisBtn" style="white-space: nowrap;">顯示答案</button>
               </div>
             </div>
             <div class="btn-row" style="justify-content: space-between; align-items: center; margin-top: 4px;">
-              <span style="font-size: 12px; color: var(--ivory-muted);">修改後請點擊「儲存設定」套用至本機瀏覽器。</span>
+              <span style="font-size: 12px; color: var(--ivory-muted);">修改後請點擊「儲存設定」，將自動即時同步至所有電腦。</span>
               <button type="button" class="btn-sm primary" id="saveStationBtn">儲存目前分頁設定</button>
             </div>
           </div>
@@ -1367,10 +1595,11 @@
         <!-- 3. Live On-Site Controls -->
         <div class="admin-section">
           <div class="admin-section-title">
-            <span>三、現場重置與排練測試</span>
+            <span>三、現場重置與排練測試（雲端同步）</span>
           </div>
           <div class="btn-row">
             <button type="button" class="btn-sm primary" id="resetCurrentBtn">解除鎖定並重置本台（恢復 3 次）</button>
+            <button type="button" class="btn-sm" id="resetEditingBtn">遠端重置目前分頁（電腦 1）</button>
             <button type="button" class="btn-sm danger" id="resetAllBtn">重置全部 4 台狀態</button>
             <button type="button" class="btn-sm" id="previewUnlockBtn">預覽通關解鎖動畫</button>
             <button type="button" class="btn-sm" id="previewLockdownBtn">預覽封鎖警報畫面</button>
@@ -1408,12 +1637,23 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
+  <script type="module">
     (function () {
       'use strict';
 
       const STORAGE_KEY = 'kr_family_legacy_archive_v2';
       const MAX_ATTEMPTS = 3;
+
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyD87l7uc_QiDG5Pl9EmXfv0RWpTySAmmHo",
+        authDomain: "secret-file-game.firebaseapp.com",
+        databaseURL: "https://secret-file-game-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "secret-file-game",
+        storageBucket: "secret-file-game.firebasestorage.app",
+        messagingSenderId: "494519320091",
+        appId: "1:494519320091:web:a5313456d475861b1cc2be"
+      };
+      const FIREBASE_ARCHIVE_PATH = 'archives/default';
 
       const DEFAULT_DATA = {
         pin: '8888',
@@ -1452,8 +1692,38 @@
       };
 
       /* ============================================================
-         SAFE STORAGE HELPERS
+         SAFE STORAGE & TEXT NORMALIZATION HELPERS
       ============================================================ */
+      function structuredCloneSafe(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function sanitizeStation(raw, fallback) {
+        const attempts = Number(raw && raw.attemptsUsed);
+        const validAttempts = Number.isFinite(attempts)
+          ? Math.min(MAX_ATTEMPTS, Math.max(0, Math.floor(attempts)))
+          : fallback.attemptsUsed;
+        const status = raw && ['active', 'unlocked', 'locked'].includes(raw.status)
+          ? raw.status
+          : fallback.status;
+        return {
+          title: typeof raw?.title === 'string' && raw.title.trim() ? raw.title : fallback.title,
+          subtitle: typeof raw?.subtitle === 'string' ? raw.subtitle : fallback.subtitle,
+          answer: typeof raw?.answer === 'string' && raw.answer.trim() ? raw.answer : fallback.answer,
+          attemptsUsed: validAttempts,
+          status
+        };
+      }
+
+      function normalizeCipherText(str) {
+        return String(str || '')
+          .replace(/[\s\u3000]+/g, '')
+          .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) =>
+            String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+          )
+          .toLowerCase();
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1466,10 +1736,7 @@
           if (parsed.stations) {
             [1, 2, 3, 4].forEach((id) => {
               if (parsed.stations[id]) {
-                merged.stations[id] = {
-                  ...merged.stations[id],
-                  ...parsed.stations[id]
-                };
+                merged.stations[id] = sanitizeStation(parsed.stations[id], merged.stations[id]);
               }
             });
           }
@@ -1487,10 +1754,6 @@
         }
       }
 
-      function structuredCloneSafe(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
-
       const state = loadState();
 
       // URL param override: ?pc=1 .. ?pc=4
@@ -1505,6 +1768,165 @@
 
       let isVerifying = false;
       let adminEditingStation = state.activeStation;
+      let previewMode = null; // null | 'unlocked' | 'locked'
+      let pendingSubmission = '';
+      let confirmOpenedAt = 0;
+
+      /* ============================================================
+         FIREBASE REALTIME DATABASE SYNC
+      ============================================================ */
+      const cloud = {
+        ready: false,
+        status: 'connecting', // 'connecting' | 'connected' | 'error'
+        message: 'Firebase 雲端連線中...',
+        db: null,
+        api: null
+      };
+
+      function updateSyncBadgeUI() {
+        if (!els.firebaseSyncPill || !els.firebaseSyncText) return;
+        els.firebaseSyncPill.classList.remove('connected', 'error');
+        if (cloud.status === 'connected') {
+          els.firebaseSyncPill.classList.add('connected');
+        } else if (cloud.status === 'error') {
+          els.firebaseSyncPill.classList.add('error');
+        }
+        els.firebaseSyncText.textContent = cloud.message;
+      }
+
+      function applyCloudPayload(cloudData) {
+        if (!cloudData || typeof cloudData !== 'object') return;
+        if (typeof cloudData.pin === 'string' && cloudData.pin.length >= 4) {
+          state.pin = cloudData.pin;
+        }
+        if (cloudData.stations && typeof cloudData.stations === 'object') {
+          [1, 2, 3, 4].forEach((id) => {
+            if (cloudData.stations[id]) {
+              state.stations[id] = sanitizeStation(cloudData.stations[id], state.stations[id]);
+            }
+          });
+        }
+        saveState();
+        if (!isVerifying) {
+          renderApp();
+        }
+        if (els.adminModal.classList.contains('open')) {
+          renderAdminStatusViews();
+        }
+      }
+
+      async function cloudUpdate(path, data) {
+        if (!cloud.ready || !cloud.db || !cloud.api) return false;
+        try {
+          await cloud.api.update(cloud.api.ref(cloud.db, path), data);
+          return true;
+        } catch (err) {
+          cloud.status = 'error';
+          cloud.message = `雲端寫入失敗（${err?.code || 'PERMISSION_DENIED'}）`;
+          updateSyncBadgeUI();
+          return false;
+        }
+      }
+
+      async function cloudSet(path, value) {
+        if (!cloud.ready || !cloud.db || !cloud.api) return false;
+        try {
+          await cloud.api.set(cloud.api.ref(cloud.db, path), value);
+          return true;
+        } catch (err) {
+          cloud.status = 'error';
+          cloud.message = `雲端寫入失敗（${err?.code || 'PERMISSION_DENIED'}）`;
+          updateSyncBadgeUI();
+          return false;
+        }
+      }
+
+      async function pushFullStateToCloud(showNotify = false) {
+        const ok = await cloudSet(FIREBASE_ARCHIVE_PATH, {
+          pin: state.pin,
+          stations: structuredCloneSafe(state.stations)
+        });
+        if (showNotify) {
+          showToast(ok ? '已將 4 台設定與狀態同步至雲端' : '雲端同步失敗，請確認連線或 Firebase 規則');
+        }
+      }
+
+      async function initFirebaseSync() {
+        try {
+          const [appMod, authMod, dbMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js')
+          ]);
+
+          const app = appMod.initializeApp(FIREBASE_CONFIG);
+          const auth = authMod.getAuth(app);
+          const db = dbMod.getDatabase(app);
+
+          cloud.db = db;
+          cloud.api = {
+            ref: dbMod.ref,
+            onValue: dbMod.onValue,
+            update: dbMod.update,
+            set: dbMod.set,
+            runTransaction: dbMod.runTransaction
+          };
+
+          // Attempt anonymous sign-in silently (still proceed if test-mode rules don't require auth)
+          try {
+            await authMod.signInAnonymously(auth);
+          } catch (authErr) {
+            console.warn('Firebase anonymous auth skipped:', authErr?.code || authErr);
+          }
+
+          cloud.ready = true;
+
+          dbMod.onValue(dbMod.ref(db, '.info/connected'), (snap) => {
+            if (snap.val() === true) {
+              cloud.status = 'connected';
+              cloud.message = 'Firebase 雲端即時同步中（4 台連線）';
+            } else if (cloud.status !== 'error') {
+              cloud.status = 'connecting';
+              cloud.message = 'Firebase 重新連線中...';
+            }
+            updateSyncBadgeUI();
+          });
+
+          const archiveRef = dbMod.ref(db, FIREBASE_ARCHIVE_PATH);
+          dbMod.onValue(
+            archiveRef,
+            (snapshot) => {
+              const val = snapshot.val();
+              cloud.status = 'connected';
+              cloud.message = 'Firebase 雲端即時同步中（4 台連線）';
+              updateSyncBadgeUI();
+
+              if (!val) {
+                dbMod.runTransaction(archiveRef, (curr) => {
+                  if (curr === null) {
+                    return {
+                      pin: state.pin,
+                      stations: structuredCloneSafe(state.stations)
+                    };
+                  }
+                  return curr;
+                }).catch(() => {});
+                return;
+              }
+              applyCloudPayload(val);
+            },
+            (err) => {
+              cloud.status = 'error';
+              cloud.message = `雲端權限或連線異常（${err?.code || '離線本機模式'}）`;
+              updateSyncBadgeUI();
+            }
+          );
+        } catch (err) {
+          cloud.status = 'error';
+          cloud.message = '無法載入雲端 SDK，目前使用本機離線模式';
+          updateSyncBadgeUI();
+        }
+      }
 
       /* ============================================================
          SYNTHESIZED CINEMATIC SOUND ENGINE (WEB AUDIO API)
@@ -1541,22 +1963,39 @@
         osc.stop(now + 0.04);
       }
 
-      function playScanPulse(stepIndex) {
+      function playScanPulse(stepIndex, totalSteps) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = stepIndex > totalSteps * 0.55 ? 'triangle' : 'sine';
+        const baseFreq = 260 + stepIndex * 38;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.06);
+        gain.gain.setValueAtTime(0.065, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.085);
+      }
+
+      function playHeartbeatThump(pitchScale = 1) {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        const baseFreq = 260 + stepIndex * 34;
-        osc.frequency.setValueAtTime(baseFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.12, now + 0.07);
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+        osc.frequency.setValueAtTime(84 * pitchScale, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 0.19);
+        gain.gain.setValueAtTime(0.26, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.09);
+        osc.stop(now + 0.24);
       }
 
       function playErrorSound() {
@@ -1591,7 +2030,6 @@
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Heavy steel vault slam + 3 dramatic alarm klaxon sweeps
         const slam = ctx.createOscillator();
         const slamGain = ctx.createGain();
         slam.type = 'triangle';
@@ -1624,7 +2062,6 @@
         if (!ctx) return;
         const now = ctx.currentTime;
 
-        // 1. Mechanical vault bolt clicks
         [0, 0.11, 0.22].forEach((t, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1639,7 +2076,6 @@
           osc.stop(now + t + 0.07);
         });
 
-        // 2. Majestic golden chord arpeggio (D major 9th)
         const notes = [293.66, 369.99, 440.0, 587.33, 659.25, 880.0];
         notes.forEach((freq, idx) => {
           const t = now + 0.3 + idx * 0.075;
@@ -1688,6 +2124,7 @@
           document.getElementById('seal3')
         ],
         attemptsCountText: document.getElementById('attemptsCountText'),
+        lastChanceBanner: document.getElementById('lastChanceBanner'),
         cipherForm: document.getElementById('cipherForm'),
         cipherInput: document.getElementById('cipherInput'),
         submitBtn: document.getElementById('submitBtn'),
@@ -1702,6 +2139,15 @@
         unlockOverlay: document.getElementById('unlockOverlay'),
         unlockSubText: document.getElementById('unlockSubText'),
         lockdownOverlay: document.getElementById('lockdownOverlay'),
+        previewExitBar: document.getElementById('previewExitBar'),
+        exitPreviewBtn: document.getElementById('exitPreviewBtn'),
+
+        confirmSubmitModal: document.getElementById('confirmSubmitModal'),
+        closeConfirmModalBtn: document.getElementById('closeConfirmModalBtn'),
+        confirmCipherPreview: document.getElementById('confirmCipherPreview'),
+        confirmRemainingNote: document.getElementById('confirmRemainingNote'),
+        cancelConfirmBtn: document.getElementById('cancelConfirmBtn'),
+        confirmSubmitBtn: document.getElementById('confirmSubmitBtn'),
 
         pinModal: document.getElementById('pinModal'),
         pinForm: document.getElementById('pinForm'),
@@ -1712,6 +2158,9 @@
 
         adminModal: document.getElementById('adminModal'),
         closeAdminModalBtn: document.getElementById('closeAdminModalBtn'),
+        firebaseSyncPill: document.getElementById('firebaseSyncPill'),
+        firebaseSyncText: document.getElementById('firebaseSyncText'),
+        pushAllCloudBtn: document.getElementById('pushAllCloudBtn'),
         stationSelectorGrid: document.getElementById('stationSelectorGrid'),
         adminEditTabs: document.getElementById('adminEditTabs'),
         editTitle: document.getElementById('editTitle'),
@@ -1720,6 +2169,7 @@
         toggleAnswerVisBtn: document.getElementById('toggleAnswerVisBtn'),
         saveStationBtn: document.getElementById('saveStationBtn'),
         resetCurrentBtn: document.getElementById('resetCurrentBtn'),
+        resetEditingBtn: document.getElementById('resetEditingBtn'),
         resetAllBtn: document.getElementById('resetAllBtn'),
         previewUnlockBtn: document.getElementById('previewUnlockBtn'),
         previewLockdownBtn: document.getElementById('previewLockdownBtn'),
@@ -1758,6 +2208,8 @@
         const st = getCurrentStation();
         const codeStr = String(id).padStart(2, '0');
         const remaining = Math.max(0, MAX_ATTEMPTS - st.attemptsUsed);
+        const effectiveStatus = previewMode || st.status;
+        const isLastChance = effectiveStatus === 'active' && remaining === 1;
 
         els.hudFileCode.textContent = `TOP SECRET // ${codeStr}`;
         els.stationEyebrow.textContent = `FILE ${codeStr}`;
@@ -1774,59 +2226,129 @@
         els.audioToggleLabel.textContent = state.audioEnabled ? '音效 開' : '音效 關';
         els.audioToggleBtn.classList.toggle('muted', !state.audioEnabled);
 
-        // Wax seals & attempts
+        // Wax seals & last-chance danger state
         els.seals.forEach((sealEl, idx) => {
           const isSpent = idx >= remaining;
           sealEl.classList.toggle('spent', isSpent);
-          sealEl.classList.toggle('warning', remaining === 1 && idx === 0 && st.status === 'active');
+          sealEl.classList.toggle('warning', isLastChance && idx === 0);
         });
         els.attemptsCountText.textContent = `${remaining} / ${MAX_ATTEMPTS}`;
         els.attemptsCountText.classList.toggle('critical', remaining <= 1);
+        els.dossierFrame.classList.toggle('last-chance', isLastChance);
+        els.lastChanceBanner.classList.toggle('visible', isLastChance);
 
         // Status dot & footer
         els.statusDot.classList.remove('danger', 'success');
-        if (st.status === 'unlocked') {
+        if (effectiveStatus === 'unlocked') {
           els.statusDot.classList.add('success');
           els.footerStationTag.textContent = `FILE ${codeStr} // UNLOCKED`;
-        } else if (st.status === 'locked') {
+        } else if (effectiveStatus === 'locked') {
           els.statusDot.classList.add('danger');
           els.footerStationTag.textContent = `FILE ${codeStr} // LOCKED`;
         } else {
           els.footerStationTag.textContent = `FILE ${codeStr}`;
         }
 
-        // Overlays
+        // Overlays & preview bar
+        const wasUnlocked = els.unlockOverlay.classList.contains('active');
         els.unlockSubText.textContent = `${st.title} 已開啟`;
-        els.unlockOverlay.classList.toggle('active', st.status === 'unlocked');
-        els.lockdownOverlay.classList.toggle('active', st.status === 'locked');
+        els.unlockOverlay.classList.toggle('active', effectiveStatus === 'unlocked');
+        els.lockdownOverlay.classList.toggle('active', effectiveStatus === 'locked');
+        els.previewExitBar.classList.toggle('active', previewMode !== null);
 
-        if (st.status === 'unlocked') {
+        if (effectiveStatus === 'unlocked' && !wasUnlocked) {
           startUnlockGoldBurst();
-        } else {
+        } else if (effectiveStatus !== 'unlocked') {
           stopUnlockGoldBurst();
         }
 
         // Input enabled state
-        const disabled = st.status !== 'active' || isVerifying;
+        const disabled = effectiveStatus !== 'active' || isVerifying;
         els.cipherInput.disabled = disabled;
         els.submitBtn.disabled = disabled;
       }
 
       /* ============================================================
-         VERIFICATION SEQUENCE
+         IME COMPOSITION GUARD & CONFIRMATION MODAL
       ============================================================ */
-      els.cipherInput.addEventListener('input', () => {
+      let isComposing = false;
+      let lastCompositionEndAt = 0;
+
+      els.cipherInput.addEventListener('compositionstart', () => {
+        isComposing = true;
+      });
+
+      els.cipherInput.addEventListener('compositionend', () => {
+        isComposing = false;
+        lastCompositionEndAt = Date.now();
         playKeyClick();
+      });
+
+      els.cipherInput.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'Enter' &&
+          (isComposing || e.isComposing || e.keyCode === 229 || Date.now() - lastCompositionEndAt < 350)
+        ) {
+          e.preventDefault();
+        }
+      });
+
+      els.cipherInput.addEventListener('input', () => {
+        if (!isComposing) {
+          playKeyClick();
+        }
         if (els.feedbackBox.textContent) {
           els.feedbackBox.textContent = '';
           els.feedbackBox.className = 'feedback-box';
         }
       });
 
+      function openConfirmModal(rawVal) {
+        const st = getCurrentStation();
+        const remaining = Math.max(0, MAX_ATTEMPTS - st.attemptsUsed);
+        pendingSubmission = rawVal;
+        confirmOpenedAt = Date.now();
+
+        els.confirmCipherPreview.textContent = rawVal;
+        if (remaining === 1) {
+          els.confirmRemainingNote.textContent = '注意：這是最後 1 次機會！送出若答錯檔案就會鎖定！';
+          els.confirmRemainingNote.classList.add('urgent');
+        } else {
+          els.confirmRemainingNote.textContent = `確定後將進行比對（目前剩餘 ${remaining} 次機會）`;
+          els.confirmRemainingNote.classList.remove('urgent');
+        }
+
+        els.confirmSubmitModal.classList.add('open');
+        setTimeout(() => {
+          if (els.confirmSubmitModal.classList.contains('open')) {
+            els.confirmSubmitBtn.focus();
+          }
+        }, 80);
+      }
+
+      function closeConfirmModal(refocusInput = true) {
+        els.confirmSubmitModal.classList.remove('open');
+        pendingSubmission = '';
+        if (refocusInput && !els.cipherInput.disabled) {
+          setTimeout(() => els.cipherInput.focus(), 40);
+        }
+      }
+
+      els.closeConfirmModalBtn.addEventListener('click', () => closeConfirmModal(true));
+      els.cancelConfirmBtn.addEventListener('click', () => closeConfirmModal(true));
+
+      els.confirmSubmitBtn.addEventListener('click', () => {
+        if (Date.now() - confirmOpenedAt < 220) return;
+        const val = pendingSubmission;
+        closeConfirmModal(false);
+        if (val) runVerification(val);
+      });
+
       els.cipherForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const st = getCurrentStation();
-        if (isVerifying || st.status !== 'active') return;
+        if (isVerifying || previewMode || st.status !== 'active') return;
+        if (isComposing || Date.now() - lastCompositionEndAt < 350) return;
 
         const rawVal = els.cipherInput.value.trim();
         if (!rawVal) {
@@ -1836,9 +2358,12 @@
           return;
         }
 
-        runVerification(rawVal);
+        openConfirmModal(rawVal);
       });
 
+      /* ============================================================
+         DRAMATIC VERIFICATION SEQUENCE (WITH 99% HEARTBEAT FREEZE)
+      ============================================================ */
       function runVerification(userInput) {
         isVerifying = true;
         els.cipherInput.disabled = true;
@@ -1849,52 +2374,75 @@
         els.verifyProgress.classList.add('active');
         els.progressFill.style.width = '0%';
         els.verifyPercent.textContent = '0%';
-        els.verifyStatusText.textContent = '比對中...';
+        els.verifyStatusText.textContent = '正在比對密碼...';
 
         let step = 0;
-        const totalSteps = 14;
+        const totalSteps = 16;
         const scanInterval = setInterval(() => {
           step++;
-          const pct = Math.min(100, Math.round((step / totalSteps) * 100));
+          const pct = Math.min(98, Math.round((step / totalSteps) * 98));
           els.progressFill.style.width = pct + '%';
           els.verifyPercent.textContent = pct + '%';
-          if (step === 7) els.verifyStatusText.textContent = '解密中...';
-          playScanPulse(step);
+          if (step === 9) {
+            els.verifyStatusText.textContent = '核心解密中...';
+          }
+          playScanPulse(step, totalSteps);
 
           if (step >= totalSteps) {
             clearInterval(scanInterval);
-            setTimeout(() => finalizeVerification(userInput), 140);
+            // Dramatic 99% freeze + twin heartbeat thump
+            els.progressFill.style.width = '99%';
+            els.verifyPercent.textContent = '99%';
+            els.verifyStatusText.textContent = '驗證鎖定中...';
+            playHeartbeatThump(1);
+            setTimeout(() => playHeartbeatThump(1.12), 290);
+            setTimeout(() => {
+              els.progressFill.style.width = '100%';
+              els.verifyPercent.textContent = '100%';
+              finalizeVerification(userInput);
+            }, 620);
           }
-        }, 95);
+        }, 78);
       }
 
       function finalizeVerification(userInput) {
-        const st = getCurrentStation();
-        const expected = (st.answer || '').trim();
+        const stationId = state.activeStation;
+        const st = state.stations[stationId];
+        const normalizedInput = normalizeCipherText(userInput);
+        const normalizedExpected = normalizeCipherText(st.answer);
 
         isVerifying = false;
         els.dossierFrame.classList.remove('scanning');
         els.verifyProgress.classList.remove('active');
 
-        if (userInput === expected && expected.length > 0) {
-          // EXACT MATCH -> UNLOCK!
+        if (normalizedInput === normalizedExpected && normalizedExpected.length > 0) {
           st.status = 'unlocked';
           saveState();
+          cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
+            status: 'unlocked'
+          });
           els.cipherInput.value = '';
           playUnlockFanfare();
           renderApp();
         } else {
-          // MISMATCH
           st.attemptsUsed = Math.min(MAX_ATTEMPTS, st.attemptsUsed + 1);
           els.cipherInput.value = '';
 
           if (st.attemptsUsed >= MAX_ATTEMPTS) {
             st.status = 'locked';
             saveState();
+            cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
+              attemptsUsed: st.attemptsUsed,
+              status: 'locked'
+            });
             playLockdownAlarm();
             renderApp();
           } else {
             saveState();
+            cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
+              attemptsUsed: st.attemptsUsed,
+              status: 'active'
+            });
             playErrorSound();
             triggerErrorVisuals(MAX_ATTEMPTS - st.attemptsUsed);
             renderApp();
@@ -1951,8 +2499,15 @@
           e.preventDefault();
           openPinModal();
         } else if (e.key === 'Escape') {
-          closePinModal();
-          closeAdminModal();
+          if (els.confirmSubmitModal.classList.contains('open')) {
+            closeConfirmModal(true);
+          } else if (els.pinModal.classList.contains('open')) {
+            closePinModal();
+          } else if (els.adminModal.classList.contains('open')) {
+            closeAdminModal();
+          } else if (previewMode !== null) {
+            exitPreviewMode();
+          }
         }
       });
 
@@ -1991,7 +2546,8 @@
       ============================================================ */
       function openAdminModal() {
         adminEditingStation = state.activeStation;
-        renderAdminUI();
+        renderAdminStatusViews();
+        populateAdminEditForm();
         els.adminModal.classList.add('open');
       }
 
@@ -2010,7 +2566,9 @@
         return `進行中（剩 ${MAX_ATTEMPTS - st.attemptsUsed} 次）`;
       }
 
-      function renderAdminUI() {
+      function renderAdminStatusViews() {
+        updateSyncBadgeUI();
+
         // 1. Station Selector Grid
         els.stationSelectorGrid.innerHTML = '';
         [1, 2, 3, 4].forEach((id) => {
@@ -2027,7 +2585,8 @@
             adminEditingStation = id;
             saveState();
             renderApp();
-            renderAdminUI();
+            renderAdminStatusViews();
+            populateAdminEditForm();
             showToast(`已切換本台為「電腦 ${id}」`);
           });
           els.stationSelectorGrid.appendChild(btn);
@@ -2044,17 +2603,25 @@
             adminEditingStation = id;
             els.editAnswer.type = 'password';
             els.toggleAnswerVisBtn.textContent = '顯示答案';
-            renderAdminUI();
+            renderAdminStatusViews();
+            populateAdminEditForm();
           });
           els.adminEditTabs.appendChild(tab);
         });
 
-        // Populate form for adminEditingStation
+        els.resetEditingBtn.textContent = `遠端重置目前分頁（電腦 ${adminEditingStation}）`;
+      }
+
+      function populateAdminEditForm() {
         const editing = state.stations[adminEditingStation];
         els.editTitle.value = editing.title || '';
         els.editSubtitle.value = editing.subtitle || '';
         els.editAnswer.value = editing.answer || '';
       }
+
+      els.pushAllCloudBtn.addEventListener('click', () => {
+        pushFullStateToCloud(true);
+      });
 
       els.toggleAnswerVisBtn.addEventListener('click', () => {
         if (els.editAnswer.type === 'password') {
@@ -2066,7 +2633,7 @@
         }
       });
 
-      els.saveStationBtn.addEventListener('click', () => {
+      els.saveStationBtn.addEventListener('click', async () => {
         const title = els.editTitle.value.trim();
         const subtitle = els.editSubtitle.value.trim();
         const answer = els.editAnswer.value.trim();
@@ -2075,55 +2642,93 @@
           return;
         }
         const target = state.stations[adminEditingStation];
-        target.title = title || `第 ${adminEditingStation} 號機密卷宗`;
+        target.title = title || `機密檔案 ${String(adminEditingStation).padStart(2, '0')}`;
         target.subtitle = subtitle;
         target.answer = answer;
         saveState();
         renderApp();
-        renderAdminUI();
-        showToast(`已儲存「電腦 ${adminEditingStation}」的題目與答案`);
+        renderAdminStatusViews();
+
+        const synced = await cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${adminEditingStation}`, {
+          title: target.title,
+          subtitle: target.subtitle,
+          answer: target.answer
+        });
+        showToast(
+          synced
+            ? `已儲存「電腦 ${adminEditingStation}」並即時同步至所有電腦`
+            : `已儲存「電腦 ${adminEditingStation}」至本機（雲端暫未連線）`
+        );
       });
 
-      els.resetCurrentBtn.addEventListener('click', () => {
-        const st = getCurrentStation();
+      async function resetStationById(stationId) {
+        const st = state.stations[stationId];
         st.attemptsUsed = 0;
         st.status = 'active';
         saveState();
-        els.cipherInput.value = '';
-        els.feedbackBox.textContent = '';
+        if (stationId === state.activeStation) {
+          els.cipherInput.value = '';
+          els.feedbackBox.textContent = '';
+          previewMode = null;
+        }
         renderApp();
-        renderAdminUI();
-        showToast(`電腦 ${state.activeStation} 已解除鎖定並恢復 3 次機會`);
+        renderAdminStatusViews();
+        const synced = await cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
+          attemptsUsed: 0,
+          status: 'active'
+        });
+        showToast(
+          synced
+            ? `電腦 ${stationId} 已解除鎖定並同步恢復 3 次機會`
+            : `電腦 ${stationId} 已於本機恢復 3 次機會`
+        );
+      }
+
+      els.resetCurrentBtn.addEventListener('click', () => {
+        resetStationById(state.activeStation);
       });
 
-      els.resetAllBtn.addEventListener('click', () => {
+      els.resetEditingBtn.addEventListener('click', () => {
+        resetStationById(adminEditingStation);
+      });
+
+      els.resetAllBtn.addEventListener('click', async () => {
+        const patch = {};
         [1, 2, 3, 4].forEach((id) => {
           state.stations[id].attemptsUsed = 0;
           state.stations[id].status = 'active';
+          patch[`stations/${id}/attemptsUsed`] = 0;
+          patch[`stations/${id}/status`] = 'active';
         });
+        previewMode = null;
         saveState();
         els.cipherInput.value = '';
         els.feedbackBox.textContent = '';
         renderApp();
-        renderAdminUI();
-        showToast('全部 4 台終端已重置完成');
+        renderAdminStatusViews();
+        const synced = await cloudUpdate(FIREBASE_ARCHIVE_PATH, patch);
+        showToast(synced ? '全部 4 台終端已同步重置完成' : '全部 4 台終端已於本機重置');
       });
+
+      // Non-destructive Preview Mode (never mutates state, localStorage, or Firebase)
+      function exitPreviewMode() {
+        previewMode = null;
+        renderApp();
+        showToast('已結束預覽，恢復原本遊戲進度');
+      }
+
+      els.exitPreviewBtn.addEventListener('click', exitPreviewMode);
 
       els.previewUnlockBtn.addEventListener('click', () => {
         closeAdminModal();
-        const st = getCurrentStation();
-        st.status = 'unlocked';
-        saveState();
+        previewMode = 'unlocked';
         playUnlockFanfare();
         renderApp();
       });
 
       els.previewLockdownBtn.addEventListener('click', () => {
         closeAdminModal();
-        const st = getCurrentStation();
-        st.attemptsUsed = MAX_ATTEMPTS;
-        st.status = 'locked';
-        saveState();
+        previewMode = 'locked';
         playLockdownAlarm();
         renderApp();
       });
@@ -2165,32 +2770,39 @@
         if (!visible) els.importTextarea.focus();
       });
 
-      els.applyImportBtn.addEventListener('click', () => {
+      els.applyImportBtn.addEventListener('click', async () => {
         try {
           const parsed = JSON.parse(els.importTextarea.value.trim());
           if (!parsed || !parsed.stations) throw new Error('Invalid format');
+          const patch = {};
           [1, 2, 3, 4].forEach((id) => {
             if (parsed.stations[id]) {
               state.stations[id].title = String(parsed.stations[id].title || state.stations[id].title);
               state.stations[id].subtitle = String(parsed.stations[id].subtitle ?? '');
               state.stations[id].answer = String(parsed.stations[id].answer || state.stations[id].answer);
+              patch[`stations/${id}/title`] = state.stations[id].title;
+              patch[`stations/${id}/subtitle`] = state.stations[id].subtitle;
+              patch[`stations/${id}/answer`] = state.stations[id].answer;
             }
           });
           if (typeof parsed.pin === 'string' && parsed.pin.length >= 4) {
             state.pin = parsed.pin;
+            patch.pin = state.pin;
           }
           saveState();
           els.importTextarea.value = '';
           els.importBox.style.display = 'none';
           renderApp();
-          renderAdminUI();
-          showToast('已成功匯入全部 4 台題庫設定');
+          renderAdminStatusViews();
+          populateAdminEditForm();
+          const synced = await cloudUpdate(FIREBASE_ARCHIVE_PATH, patch);
+          showToast(synced ? '已匯入設定並同步至雲端所有電腦' : '已成功匯入全部 4 台題庫設定');
         } catch (e) {
           showToast('設定格式錯誤，請確認貼上的 JSON 完整無誤');
         }
       });
 
-      els.savePinBtn.addEventListener('click', () => {
+      els.savePinBtn.addEventListener('click', async () => {
         const nextPin = els.newPinInput.value.trim();
         if (nextPin.length < 4) {
           showToast('新密碼長度至少需 4 碼');
@@ -2199,7 +2811,8 @@
         state.pin = nextPin;
         saveState();
         els.newPinInput.value = '';
-        showToast('工作人員密碼已更新');
+        const synced = await cloudSet(`${FIREBASE_ARCHIVE_PATH}/pin`, nextPin);
+        showToast(synced ? '工作人員密碼已更新並同步至雲端' : '工作人員密碼已更新（本機）');
       });
 
       /* ============================================================
@@ -2287,57 +2900,72 @@
       const unlockCtx = unlockCanvas.getContext('2d');
       let burstParticles = [];
       let burstRaf = null;
+      let shimmerTimer = null;
+
+      function spawnGoldenSpark(cx, cy, gentle = false) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = gentle ? Math.random() * 1.6 + 0.4 : Math.random() * 5.2 + 1.4;
+        return {
+          x: gentle ? Math.random() * unlockCanvas.width : cx,
+          y: gentle ? Math.random() * unlockCanvas.height * 0.65 : cy,
+          vx: Math.cos(angle) * speed * (gentle ? 0.4 : 1),
+          vy: gentle ? Math.random() * 0.8 + 0.35 : Math.sin(angle) * speed - 1.2,
+          size: gentle ? Math.random() * 3 + 1.4 : Math.random() * 4.5 + 1.8,
+          alpha: gentle ? 0.85 : 1,
+          decay: gentle ? Math.random() * 0.005 + 0.003 : Math.random() * 0.007 + 0.004,
+          hue: 40 + Math.random() * 14
+        };
+      }
 
       function startUnlockGoldBurst() {
         stopUnlockGoldBurst();
         const cx = unlockCanvas.width / 2;
         const cy = unlockCanvas.height * 0.44;
-        burstParticles = Array.from({ length: 85 }, () => {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 5.2 + 1.4;
-          return {
-            x: cx,
-            y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.2,
-            size: Math.random() * 4.5 + 1.8,
-            alpha: 1,
-            decay: Math.random() * 0.008 + 0.004,
-            hue: 40 + Math.random() * 14
-          };
-        });
+        burstParticles = Array.from({ length: 85 }, () => spawnGoldenSpark(cx, cy, false));
+
+        shimmerTimer = setInterval(() => {
+          if (burstParticles.length < 110) {
+            for (let i = 0; i < 4; i++) {
+              burstParticles.push(spawnGoldenSpark(cx, cy, true));
+            }
+          }
+        }, 220);
 
         function tick() {
           unlockCtx.clearRect(0, 0, unlockCanvas.width, unlockCanvas.height);
-          let alive = false;
+          const next = [];
           for (const p of burstParticles) {
             if (p.alpha <= 0) continue;
-            alive = true;
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.045;
+            p.vy += 0.038;
             p.vx *= 0.99;
             p.alpha = Math.max(0, p.alpha - p.decay);
-            unlockCtx.save();
-            unlockCtx.globalAlpha = p.alpha;
-            unlockCtx.fillStyle = `hsl(${p.hue}, 82%, 68%)`;
-            unlockCtx.fillRect(p.x, p.y, p.size, p.size);
-            unlockCtx.restore();
+            if (p.alpha > 0) {
+              next.push(p);
+              unlockCtx.save();
+              unlockCtx.globalAlpha = p.alpha;
+              unlockCtx.fillStyle = `hsl(${p.hue}, 82%, 68%)`;
+              unlockCtx.fillRect(p.x, p.y, p.size, p.size);
+              unlockCtx.restore();
+            }
           }
-          if (alive) {
-            burstRaf = requestAnimationFrame(tick);
-          } else {
-            burstRaf = null;
-          }
+          burstParticles = next;
+          burstRaf = requestAnimationFrame(tick);
         }
         burstRaf = requestAnimationFrame(tick);
       }
 
       function stopUnlockGoldBurst() {
+        if (shimmerTimer) {
+          clearInterval(shimmerTimer);
+          shimmerTimer = null;
+        }
         if (burstRaf) {
           cancelAnimationFrame(burstRaf);
           burstRaf = null;
         }
+        burstParticles = [];
         unlockCtx.clearRect(0, 0, unlockCanvas.width, unlockCanvas.height);
       }
 
@@ -2349,6 +2977,7 @@
       initDust();
       animateDust();
       renderApp();
+      initFirebaseSync();
     })();
   </script>
 </body>
