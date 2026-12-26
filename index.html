@@ -1040,6 +1040,150 @@
     .station-pick-status {
       font-size: 12px;
       color: var(--ivory-muted);
+      display: block;
+    }
+
+    .station-pick-status.unlocked {
+      color: #86efac;
+    }
+
+    .station-pick-status.locked {
+      color: #fca5a5;
+    }
+
+    .station-pick-time {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .station-pick-time.locked {
+      color: #fca5a5;
+    }
+
+    .competition-board {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .competition-row {
+      display: grid;
+      grid-template-columns: 74px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(201, 162, 75, 0.18);
+    }
+
+    .competition-row.unlocked {
+      background: rgba(74, 222, 128, 0.07);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .competition-row.locked {
+      background: rgba(185, 28, 28, 0.12);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .comp-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory-muted);
+      white-space: nowrap;
+    }
+
+    .comp-rank-badge.rank-1 {
+      background: linear-gradient(180deg, #f2d58b 0%, #c9a24b 100%);
+      color: #141009;
+    }
+
+    .comp-rank-badge.rank-win {
+      background: rgba(74, 222, 128, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+    }
+
+    .comp-rank-badge.rank-fail {
+      background: rgba(185, 28, 28, 0.28);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+
+    .comp-station-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .comp-station-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .comp-station-sub {
+      font-size: 11px;
+      color: var(--ivory-muted);
+    }
+
+    .comp-result-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ivory-muted);
+      white-space: nowrap;
+    }
+
+    .comp-result-tag.unlocked {
+      color: #86efac;
+    }
+
+    .comp-result-tag.locked {
+      color: #fca5a5;
+    }
+
+    .comp-time-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+      min-width: 76px;
+      text-align: right;
+    }
+
+    .comp-time-val.muted {
+      color: rgba(158, 148, 132, 0.45);
+    }
+
+    .comp-time-val.locked {
+      color: #fca5a5;
+    }
+
+    @media (max-width: 560px) {
+      .competition-row {
+        grid-template-columns: 64px 1fr auto;
+      }
+      .comp-result-tag {
+        display: none;
+      }
     }
 
     .admin-tabs {
@@ -1671,6 +1815,15 @@
           <button type="button" class="btn-sm" id="pushAllCloudBtn">將本機設定同步覆蓋至雲端</button>
         </div>
 
+        <!-- 0. Live Competition Leaderboard & Timestamps -->
+        <div class="admin-section">
+          <div class="admin-section-title">
+            <span>四組競賽即時排名與完成時間（雲端校時・精確至秒）</span>
+            <span id="competitionSummary" style="font-family: var(--font-mono); font-size: 11px; color: var(--ivory-muted);">已解鎖 0 / 4</span>
+          </div>
+          <div class="competition-board" id="competitionBoard"></div>
+        </div>
+
         <!-- 1. Active Station Switcher -->
         <div class="admin-section">
           <div class="admin-section-title">
@@ -1791,7 +1944,8 @@
             answer: '血脈相承',
             attemptsUsed: 0,
             status: 'active', // 'active' | 'unlocked' | 'locked'
-            wrongGuesses: []
+            wrongGuesses: [],
+            completedAt: null
           },
           2: {
             title: '機密檔案 02',
@@ -1799,7 +1953,8 @@
             answer: '百年家訓',
             attemptsUsed: 0,
             status: 'active',
-            wrongGuesses: []
+            wrongGuesses: [],
+            completedAt: null
           },
           3: {
             title: '機密檔案 03',
@@ -1807,7 +1962,8 @@
             answer: '黃金印信',
             attemptsUsed: 0,
             status: 'active',
-            wrongGuesses: []
+            wrongGuesses: [],
+            completedAt: null
           },
           4: {
             title: '機密檔案 04',
@@ -1815,7 +1971,8 @@
             answer: '真相大白',
             attemptsUsed: 0,
             status: 'active',
-            wrongGuesses: []
+            wrongGuesses: [],
+            completedAt: null
           }
         }
       };
@@ -1856,6 +2013,46 @@
         return result;
       }
 
+      function sanitizeCompletedAt(rawTs, status) {
+        if (status === 'active') return null;
+        const ts = Number(rawTs);
+        return Number.isFinite(ts) && ts > 0 ? Math.floor(ts) : null;
+      }
+
+      function formatTimestampSec(ts) {
+        if (!Number.isFinite(ts) || ts <= 0) return '--:--:--';
+        const d = new Date(ts);
+        if (Number.isNaN(d.getTime())) return '--:--:--';
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        const ss = String(d.getSeconds()).padStart(2, '0');
+        return `${hh}:${mm}:${ss}`;
+      }
+
+      function getCompetitionLeaderboard(stationsObj) {
+        const rows = [1, 2, 3, 4].map((id) => ({
+          id,
+          station: stationsObj[id]
+        }));
+        const statusOrder = { unlocked: 0, locked: 1, active: 2 };
+        rows.sort((a, b) => {
+          const sa = statusOrder[a.station.status] ?? 2;
+          const sb = statusOrder[b.station.status] ?? 2;
+          if (sa !== sb) return sa - sb;
+          if (a.station.status !== 'active') {
+            const ta = Number.isFinite(a.station.completedAt) ? a.station.completedAt : Number.MAX_SAFE_INTEGER;
+            const tb = Number.isFinite(b.station.completedAt) ? b.station.completedAt : Number.MAX_SAFE_INTEGER;
+            if (ta !== tb) return ta - tb;
+          }
+          return a.id - b.id;
+        });
+        let winRank = 0;
+        return rows.map((row) => ({
+          ...row,
+          rank: row.station.status === 'unlocked' ? ++winRank : null
+        }));
+      }
+
       function sanitizeStation(raw, fallback) {
         const attempts = Number(raw && raw.attemptsUsed);
         const validAttempts = Number.isFinite(attempts)
@@ -1865,13 +2062,15 @@
           ? raw.status
           : fallback.status;
         const wrongGuesses = validAttempts === 0 ? [] : sanitizeWrongGuesses(raw?.wrongGuesses);
+        const completedAt = sanitizeCompletedAt(raw?.completedAt, status);
         return {
           title: typeof raw?.title === 'string' && raw.title.trim() ? raw.title : fallback.title,
           subtitle: typeof raw?.subtitle === 'string' ? raw.subtitle : fallback.subtitle,
           answer: typeof raw?.answer === 'string' && raw.answer.trim() ? raw.answer : fallback.answer,
           attemptsUsed: validAttempts,
           status,
-          wrongGuesses
+          wrongGuesses,
+          completedAt
         };
       }
 
@@ -2037,6 +2236,12 @@
         }
       }
 
+      function getCloudTimestampValue(fallbackMs) {
+        return cloud.api && typeof cloud.api.serverTimestamp === 'function'
+          ? cloud.api.serverTimestamp()
+          : fallbackMs;
+      }
+
       async function initFirebaseSync() {
         try {
           const [appMod, authMod, dbMod] = await Promise.all([
@@ -2055,7 +2260,8 @@
             onValue: dbMod.onValue,
             update: dbMod.update,
             set: dbMod.set,
-            runTransaction: dbMod.runTransaction
+            runTransaction: dbMod.runTransaction,
+            serverTimestamp: dbMod.serverTimestamp
           };
 
           // Attempt anonymous sign-in silently (still proceed if test-mode rules don't require auth)
@@ -2378,6 +2584,8 @@
         firebaseSyncPill: document.getElementById('firebaseSyncPill'),
         firebaseSyncText: document.getElementById('firebaseSyncText'),
         pushAllCloudBtn: document.getElementById('pushAllCloudBtn'),
+        competitionSummary: document.getElementById('competitionSummary'),
+        competitionBoard: document.getElementById('competitionBoard'),
         stationSelectorGrid: document.getElementById('stationSelectorGrid'),
         adminEditTabs: document.getElementById('adminEditTabs'),
         editTitle: document.getElementById('editTitle'),
@@ -2900,6 +3108,64 @@
       function renderAdminStatusViews() {
         updateSyncBadgeUI();
 
+        // 0. Live Competition Leaderboard & Timestamps
+        const leaderboard = getCompetitionLeaderboard(state.stations);
+        const unlockedCount = leaderboard.filter((r) => r.station.status === 'unlocked').length;
+        const lockedCount = leaderboard.filter((r) => r.station.status === 'locked').length;
+        els.competitionSummary.textContent = `已解鎖 ${unlockedCount} / 4・已失敗 ${lockedCount} / 4`;
+
+        els.competitionBoard.innerHTML = '';
+        leaderboard.forEach(({ id, station: st, rank }) => {
+          const row = document.createElement('div');
+          row.className = 'competition-row' + (st.status !== 'active' ? ` ${st.status}` : '');
+
+          const rankBadge = document.createElement('span');
+          if (st.status === 'unlocked') {
+            rankBadge.className = 'comp-rank-badge ' + (rank === 1 ? 'rank-1' : 'rank-win');
+            rankBadge.textContent = `第 ${rank} 名`;
+          } else if (st.status === 'locked') {
+            rankBadge.className = 'comp-rank-badge rank-fail';
+            rankBadge.textContent = '失敗鎖定';
+          } else {
+            rankBadge.className = 'comp-rank-badge';
+            rankBadge.textContent = '競賽中';
+          }
+
+          const info = document.createElement('div');
+          info.className = 'comp-station-info';
+          const nameEl = document.createElement('span');
+          nameEl.className = 'comp-station-name';
+          nameEl.textContent = `電腦 ${id}・${st.title || `機密檔案 ${String(id).padStart(2, '0')}`}`;
+          const subEl = document.createElement('span');
+          subEl.className = 'comp-station-sub';
+          if (st.status === 'unlocked') {
+            subEl.textContent = `解鎖成功（共錯 ${st.attemptsUsed} 次）`;
+          } else if (st.status === 'locked') {
+            subEl.textContent = '3 次機會用完，檔案已鎖定';
+          } else {
+            subEl.textContent = `剩餘 ${MAX_ATTEMPTS - st.attemptsUsed} 次機會`;
+          }
+          info.appendChild(nameEl);
+          info.appendChild(subEl);
+
+          const resultTag = document.createElement('span');
+          resultTag.className = 'comp-result-tag' + (st.status !== 'active' ? ` ${st.status}` : '');
+          resultTag.textContent =
+            st.status === 'unlocked' ? '解鎖時間' : st.status === 'locked' ? '失敗時間' : '尚未完成';
+
+          const timeVal = document.createElement('span');
+          timeVal.className =
+            'comp-time-val' +
+            (st.status === 'locked' ? ' locked' : st.status === 'active' ? ' muted' : '');
+          timeVal.textContent = st.status === 'active' ? '--:--:--' : formatTimestampSec(st.completedAt);
+
+          row.appendChild(rankBadge);
+          row.appendChild(info);
+          row.appendChild(resultTag);
+          row.appendChild(timeVal);
+          els.competitionBoard.appendChild(row);
+        });
+
         // 1. Station Selector Grid
         els.stationSelectorGrid.innerHTML = '';
         [1, 2, 3, 4].forEach((id) => {
@@ -2907,10 +3173,26 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'station-pick-btn' + (state.activeStation === id ? ' selected' : '');
-          btn.innerHTML = `
-            <span class="station-pick-num">電腦 ${id} (?pc=${id})</span>
-            <span class="station-pick-status">${statusBadgeText(st)}</span>
-          `;
+
+          const numEl = document.createElement('span');
+          numEl.className = 'station-pick-num';
+          numEl.textContent = `電腦 ${id} (?pc=${id})`;
+
+          const statusEl = document.createElement('span');
+          statusEl.className = 'station-pick-status' + (st.status !== 'active' ? ` ${st.status}` : '');
+          statusEl.textContent = statusBadgeText(st);
+
+          btn.appendChild(numEl);
+          btn.appendChild(statusEl);
+
+          if (st.status === 'unlocked' || st.status === 'locked') {
+            const timeEl = document.createElement('span');
+            timeEl.className = 'station-pick-time' + (st.status === 'locked' ? ' locked' : '');
+            const prefix = st.status === 'unlocked' ? '解鎖' : '失敗';
+            timeEl.textContent = `${prefix}：${formatTimestampSec(st.completedAt)}`;
+            btn.appendChild(timeEl);
+          }
+
           btn.addEventListener('click', () => {
             cancelVerification();
             state.activeStation = id;
@@ -3019,6 +3301,7 @@
         st.attemptsUsed = 0;
         st.status = 'active';
         st.wrongGuesses = [];
+        st.completedAt = null;
         saveState();
         if (stationId === state.activeStation) {
           cancelVerification();
@@ -3034,7 +3317,8 @@
         const synced = await cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
           attemptsUsed: 0,
           status: 'active',
-          wrongGuesses: null
+          wrongGuesses: null,
+          completedAt: null
         });
         showToast(
           synced
@@ -3057,9 +3341,11 @@
           state.stations[id].attemptsUsed = 0;
           state.stations[id].status = 'active';
           state.stations[id].wrongGuesses = [];
+          state.stations[id].completedAt = null;
           patch[`stations/${id}/attemptsUsed`] = 0;
           patch[`stations/${id}/status`] = 'active';
           patch[`stations/${id}/wrongGuesses`] = null;
+          patch[`stations/${id}/completedAt`] = null;
         });
         cancelVerification();
         clearFeedback();
