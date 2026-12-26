@@ -997,6 +997,7 @@
       color: var(--gold);
       margin-bottom: 12px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -1819,7 +1820,7 @@
         <div class="admin-section">
           <div class="admin-section-title">
             <span>四組競賽即時排名與完成時間（雲端校時・精確至秒）</span>
-            <span id="competitionSummary" style="font-family: var(--font-mono); font-size: 11px; color: var(--ivory-muted);">已解鎖 0 / 4</span>
+            <span id="competitionSummary" style="font-family: var(--font-mono); font-size: 11px; color: var(--ivory-muted); white-space: nowrap;">已解鎖 0 / 4</span>
           </div>
           <div class="competition-board" id="competitionBoard"></div>
         </div>
@@ -2927,14 +2928,20 @@
         els.verifyProgress.classList.remove('active');
 
         if (normalizedInput === normalizedExpected && normalizedExpected.length > 0) {
+          const localNow = Date.now();
           st.status = 'unlocked';
+          st.completedAt = localNow;
           saveState();
           cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
-            status: 'unlocked'
+            status: 'unlocked',
+            completedAt: getCloudTimestampValue(localNow)
           });
           els.cipherInput.value = '';
           playUnlockFanfare();
           renderApp();
+          if (els.adminModal.classList.contains('open')) {
+            renderAdminStatusViews();
+          }
         } else {
           if (isAlreadyTriedWrong(st, userInput)) {
             playDuplicateNotice();
@@ -2962,15 +2969,21 @@
           els.cipherInput.value = '';
 
           if (st.attemptsUsed >= MAX_ATTEMPTS) {
+            const localNow = Date.now();
             st.status = 'locked';
+            st.completedAt = localNow;
             saveState();
             cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
               attemptsUsed: st.attemptsUsed,
               status: 'locked',
-              wrongGuesses: st.wrongGuesses
+              wrongGuesses: st.wrongGuesses,
+              completedAt: getCloudTimestampValue(localNow)
             });
             playLockdownAlarm();
             renderApp();
+            if (els.adminModal.classList.contains('open')) {
+              renderAdminStatusViews();
+            }
           } else {
             saveState();
             cloudUpdate(`${FIREBASE_ARCHIVE_PATH}/stations/${stationId}`, {
